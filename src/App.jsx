@@ -1,6 +1,6 @@
 import './App.css'
 import { PublicUI } from './components/public/PublicUI'
-import { AdminApp } from './components/admin/AdminApp'
+import { AdminApp } from './components/admin/AdminApp/AdminApp'
 
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'

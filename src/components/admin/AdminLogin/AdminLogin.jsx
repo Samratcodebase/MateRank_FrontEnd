@@ -1,3 +1,5 @@
+import './AdminLogin.css'
+
 export function AdminLogin({ email, password, toast, setEmail, setPassword, login }) {
   return (
     <main className="admin-login-page">

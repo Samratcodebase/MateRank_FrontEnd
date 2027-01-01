@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ActivityChart } from '../shared/ActivityChart'
-import { TierMix } from '../shared/TierMix'
-import { initials } from '../shared/tierUtils'
+import { ActivityChart } from '../../shared/ActivityChart'
+import { TierMix } from '../../shared/TierMix'
+import { initials } from '../../shared/tierUtils'
+import './OverviewView.css'
 
 function AnimatedNumber({ value }) {
   const [display, setDisplay] = useState(0)

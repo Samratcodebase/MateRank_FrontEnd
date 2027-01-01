@@ -1,3 +1,5 @@
+import './SubmissionModal.css'
+
 export function SubmissionModal({ detail, editJson, setEditJson, saveEdit, close }) {
   if (!detail) return null
   return (

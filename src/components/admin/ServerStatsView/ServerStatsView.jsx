@@ -66,6 +66,8 @@ function ServerTrafficChart({ requests }) {
   )
 }
 
+import './ServerStatsView.css'
+
 export function ServerStatsView({ serverStats, loadingServerStats, refreshServerStats }) {
   return (
     <section>

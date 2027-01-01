@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { TIERS } from '../shared/tierUtils'
-import { TierMix } from '../shared/TierMix'
+import { TIERS } from '../../shared/tierUtils'
+import { TierMix } from '../../shared/TierMix'
+import './PeopleView.css'
 
 export function PeopleView({
   peopleAnalytics, peoplePagination, peopleSearch, peopleSort, peopleOrder, loadingPeople,

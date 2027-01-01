@@ -1,3 +1,5 @@
+import './FeatureFlagsView.css'
+
 export function FeatureFlagsView({ features, displayedFeatures, toggleFeature }) {
   return (
     <section>

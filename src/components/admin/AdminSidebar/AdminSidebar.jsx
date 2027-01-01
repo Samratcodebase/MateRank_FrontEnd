@@ -1,3 +1,5 @@
+import './AdminSidebar.css'
+
 export function AdminSidebar({ tab, setTab, serverStats, refreshServerStats, logout }) {
   return (
     <aside className="admin-sidebar">

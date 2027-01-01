@@ -1,0 +1,54 @@
+
+.visitor-table {
+  display:grid;
+  gap:7px;
+  max-height:calc(100vh - 245px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding-right:8px;
+  scrollbar-width:thin;
+  scrollbar-color:#5969bd transparent;
+}
+.visitor-table::-webkit-scrollbar { width:7px; }
+.visitor-table::-webkit-scrollbar-track { background:transparent; }
+.visitor-table::-webkit-scrollbar-thumb {
+  border:2px solid transparent;
+  border-radius:99px;
+  background:#5969bd;
+  background-clip:padding-box;
+}
+.visitor-table::-webkit-scrollbar-thumb:hover { background:#7788df; background-clip:padding-box; }
+.visitor-table-head { display:grid; grid-template-columns:1.1fr 1.4fr 1fr 1.2fr .8fr; gap:10px; align-items:center; }
+.visitor-table article { display:grid; grid-template-columns:1.1fr 1.4fr 1fr 1.2fr .8fr; gap:10px; align-items:center; }
+.visitor-table-head {
+  position:sticky;
+  top:0;
+  z-index:2;
+  padding:9px 12px 8px;
+  background:#0b1020;
+  box-shadow:0 7px 14px #0b1020;
+  color:#8492b1;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.visitor-table article { border:1px solid var(--line); border-radius:12px; background:#121a2e; padding:12px; font-size:12px; }
+.visitor-table article > span { display:grid; gap:3px; }
+.visitor-table article small { color:#8492b1; }
+.visitor-table code { overflow-wrap:anywhere; color:#cbd4ed; }
+.visitor-permission { text-transform:capitalize; color:#f2c879; }
+.visitor-permission.allowed { color:#70d6a0; }
+.visitor-permission.denied { color:#ed7b86; }
+.visitor-pagination { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; color:#8492b1; font-size:12px; }
+@media (max-width: 800px) {
+  .visitor-table-head { display:none; }
+  .visitor-table { max-height:calc(100vh - 275px); padding-right:5px; }
+  .visitor-table article { grid-template-columns:1fr 1fr; }
+  .visitor-table article > span:first-child { grid-column:1/-1; }
+}
+
+@media (max-width: 900px) {
+  .visitor-table { overflow-x:auto; max-height:none; }
+  .visitor-table-head,
+  .visitor-table article { min-width:760px; }
+}

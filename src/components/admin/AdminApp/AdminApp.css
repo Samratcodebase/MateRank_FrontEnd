@@ -1,0 +1,70 @@
+
+.toast { position: fixed; z-index: 110; bottom: 20px; left: 50%; transform: translate(-50%, 20px); opacity: 0; background: #e8edff; color: #121a2e; padding: 10px 16px; border-radius: 10px; font-weight: 750; pointer-events: none; transition: .2s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.admin-app { min-height: 100vh; display: grid; grid-template-columns: 230px 1fr; background: #0b1020; }
+.admin-main { min-width: 0; padding: 28px; }
+.admin-page-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 18px; }
+.admin-page-heading span { color: #9eafff; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.admin-page-heading h1 { margin: 3px 0 0; font-size: 32px; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.metric-grid article { border: 1px solid var(--line); border-radius: 14px; background: #121a2e; padding: 16px; }
+.admin-card { border: 1px solid var(--line); border-radius: 14px; background: #121a2e; padding: 16px; }
+.metric-grid article { display: grid; gap: 8px; }
+.metric-grid article span { color: var(--muted); }
+.metric-grid article strong { font-size: 28px; }
+.overview-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 12px; }
+.admin-card h2 { margin: 0 0 12px; font-size: 16px; }
+.recent-row { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 10px 0; }
+.recent-row span { color: var(--muted); font-size: 12px; }
+.feature-status { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 9px 0; }
+.feature-status b { border-radius: 99px; padding: 2px 8px; font-size: 11px; }
+.feature-status b.on { background: #70d6a0; color: #10162a; }
+.feature-status b.off { background: #ed7b86; color: #10162a; }
+.empty-state { min-height: 90px; display: grid; place-items: center; color: var(--muted); border: 1px dashed #3b4c70; border-radius: 10px; }
+@media (max-width: 800px) {
+  .admin-app { grid-template-columns: 1fr; }
+  .admin-main { padding: 18px 12px; }
+  .metric-grid { grid-template-columns: repeat(2, 1fr); }
+  .overview-grid { grid-template-columns: 1fr; } }
+.admin-page-heading { animation: admin-rise .45s both; }
+.admin-page-heading > strong.results-total { color: var(--muted); font-size: 13px; font-weight: 600; }
+.dashboard-bottom > .admin-card { min-width:0; border-radius:15px; animation:admin-rise .55s both; }
+.recent-row { align-items:center; }
+.recent-row strong { margin-right:auto; font-size:12px; }
+.recent-row time { color:#7d8bad; font-size:11px; }
+@keyframes admin-rise { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width: 620px) {
+  .admin-page-heading { align-items:flex-start; flex-direction:column; }
+  .recent-row time { max-width:110px; text-align:right; } }
+@media (max-width: 520px) {
+  .admin-page-heading h1 {
+    font-size: 27px;
+  } }
+
+@media (max-width: 900px) {
+  .admin-app { grid-template-columns: 1fr; }
+  .admin-main { padding: 18px 14px 32px; }
+  .admin-page-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview-grid { grid-template-columns: 1fr; }
+  .filter-grid { grid-template-columns: 1fr 1fr; }
+  .filter-grid label:first-child { grid-column: 1 / -1; }
+  .roster-columns { grid-template-columns: 1fr; }
+  .server-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .server-detail-grid { grid-template-columns: 1fr; }
+  .submission-modal-backdrop { padding: 12px; }
+  .submission-modal { max-height: calc(100vh - 24px); overflow-y: auto; }
+  .submission-modal textarea { min-height: 280px; }
+}
+
+@media (max-width: 620px) {
+  .admin-main { padding: 12px 10px 28px; }
+  .admin-page-heading h1 { font-size: 27px; }
+  .metric-grid { grid-template-columns: 1fr; }
+  .filter-grid { grid-template-columns: 1fr; }
+  .filter-grid label:first-child { grid-column: auto; }
+  .server-metrics { grid-template-columns: 1fr; }
+  .submission-modal-actions { flex-direction: column-reverse; }
+  .submission-modal-actions button { width: 100%; }
+}

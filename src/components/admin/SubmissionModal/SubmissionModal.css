@@ -1,0 +1,8 @@
+
+.submission-modal-actions button { padding:8px 10px; border:1px solid #344263; border-radius:8px; background:#182239; color:#d5dcf4; }
+.submission-modal-head button { padding:8px 10px; border:1px solid #344263; border-radius:8px; background:#182239; color:#d5dcf4; }
+.submission-modal-backdrop { position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:20px; background:#050914cc; backdrop-filter:blur(5px); }
+.submission-modal { width:min(760px,100%); padding:18px; border:1px solid #3b4c70; border-radius:14px; background:#11192b; box-shadow:0 24px 80px #0009; }
+.submission-modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.submission-modal textarea { width:100%; min-height:380px; resize:vertical; padding:12px; border:1px solid #344263; border-radius:9px; background:#0b1221; color:#edf2ff; font-family:monospace; }
+.submission-modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }

@@ -1,3 +1,5 @@
+import './SubmissionsView.css'
+
 export function SubmissionsView({
   submissions, submissionPagination, selectedSubmissionIds, filterName, from, to, loadingSubmissions,
   setFilterName, setFrom, setTo, setSelectedSubmissionIds, refreshSubmissions, showDuplicates,

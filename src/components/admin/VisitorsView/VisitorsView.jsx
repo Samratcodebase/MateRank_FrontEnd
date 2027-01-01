@@ -1,3 +1,5 @@
+import './VisitorsView.css'
+
 export function VisitorsView({ visitors, pagination, loading, loadVisitors }) {
   return (
     <section>

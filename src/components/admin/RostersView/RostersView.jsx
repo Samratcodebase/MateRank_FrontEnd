@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './RostersView.css'
 
 export function RostersView({ boys, girls, rosterDrafts, setRosterDrafts, addPerson, removePerson }) {
   const [search, setSearch] = useState({ boys: '', girls: '' })

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { api } from '../../api'
-import { getErrorMessage } from '../shared/tierUtils'
+import { api } from '../../../api'
+import { getErrorMessage } from '../../shared/tierUtils'
+import './LogsView.css'
 
 const levels = ['all', 'error', 'warn', 'http', 'info', 'debug']
 const levelColors = {

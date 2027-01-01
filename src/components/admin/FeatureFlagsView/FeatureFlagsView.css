@@ -1,0 +1,58 @@
+
+.feature-list { display: grid; gap: 8px; }
+.feature-list label { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: #121a2e; padding: 12px; }
+.feature-list label span { display: grid; }
+.feature-list small { color: var(--muted); }
+.feature-list input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  flex: none;
+  margin: 0;
+  border: 1px solid #3b496b;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #26324f, #1a2339);
+  box-shadow: inset 0 2px 5px #05091488;
+  cursor: pointer;
+  transition: background .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.feature-list input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f8faff, #b9c5e1);
+  box-shadow: 0 2px 5px #03071388;
+  transition: transform .32s cubic-bezier(.2,.85,.25,1.25), background .25s ease, box-shadow .25s ease;
+}
+.feature-list input:checked {
+  border-color: #52b889;
+  background: linear-gradient(110deg, #319a75, #65d79f);
+  box-shadow: inset 0 1px 5px #0e593b66, 0 0 15px #52d69b33;
+}
+.feature-list input:checked::before {
+  transform: translateX(20px);
+  background: linear-gradient(145deg, #fff, #d9ffec);
+  box-shadow: 0 2px 7px #075d3e77;
+}
+.feature-list input:active::before { width: 24px; }
+.feature-list input:checked:active::before { transform: translateX(16px); }
+.feature-list input:focus-visible { outline: 3px solid #9aa8ff88; outline-offset: 3px; }
+.feature-list input:disabled { cursor: wait; opacity: .6; }
+.feature-notice { color:#7f8cad; padding:11px 2px; font-size:11px; }
+.feature-list label { transition:transform .18s,border-color .18s; }
+.feature-list label:hover { transform:translateX(3px); border-color:#45547e; }
+@media (max-width: 520px) {
+  .feature-list label {
+    align-items: flex-start;
+  } }
+
+@media (max-width: 620px) {
+  .feature-list label { align-items:flex-start; flex-direction:column; gap:10px; }
+  .feature-list input { align-self:flex-end; }
+}

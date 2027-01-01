@@ -1,0 +1,81 @@
+
+.brand-mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #9aa8ff, #70d6c3); color: #11182a; font-size: 20px; font-weight: 950; }
+.admin-sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; border-right: 1px solid var(--line); background: #10172a; padding: 20px 14px; }
+.admin-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 22px; }
+.admin-brand > div:last-child { display: grid; }
+.admin-brand span { color: var(--muted); font-size: 12px; }
+.admin-sidebar nav { display: grid; gap: 5px; }
+.admin-sidebar nav button { text-align: left; text-transform: capitalize; background: transparent; border-color: transparent; }
+.admin-sidebar nav button.active { background: #202d49; border-color: #354565; }
+.logout-button { margin-top: auto; background: transparent; color: #ffb3b3; }
+@media (max-width: 800px) {
+  .admin-sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .admin-sidebar nav { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); }
+  .admin-sidebar nav button { text-align: center; }
+  .logout-button { margin-top: 10px; } }
+
+.admin-sidebar nav button { text-transform: capitalize; }
+
+@media (max-width: 520px) {
+  .admin-sidebar {
+    padding: 12px 8px;
+  }
+  .admin-brand {
+    padding: 0 4px 10px;
+  }
+  .admin-sidebar nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .admin-sidebar nav button {
+    min-width: 84px;
+    padding: 9px 8px;
+  }
+  .logout-button {
+    min-height: 40px;
+  } }
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .admin-brand { padding: 0; }
+  .admin-sidebar nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .admin-sidebar nav::-webkit-scrollbar { display: none; }
+  .admin-sidebar nav button {
+    min-width: max-content;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .logout-button { margin: 0; min-height: 40px; }
+}
+
+@media (max-width: 620px) {
+  .admin-sidebar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px 10px;
+  }
+  .admin-brand > div:last-child span { display: none; }
+  .admin-sidebar nav {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .admin-sidebar nav button { min-width: 78px; }
+  .logout-button { padding: 8px 10px; }
+}
