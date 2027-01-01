@@ -140,3 +140,19 @@
   .roster-add-form button { width:100%; }
   .roster-list-toolbar { align-items:flex-start; flex-direction:column; }
 }
+
+@media (max-width: 420px) {
+  .roster-workspace-header { padding: 18px 16px; border-radius: 16px; }
+  .roster-title-block h1 { font-size: 38px; }
+  .roster-title-block p { font-size: 13px; }
+  .roster-header-metrics { gap: 8px; }
+  .roster-header-metrics > div { padding: 11px; }
+  .roster-panel-heading { padding: 14px; }
+  .roster-add-form { padding: 12px 14px; }
+  .roster-add-form input,
+  .roster-add-form button { min-height: 44px; }
+  .roster-list-toolbar { padding: 11px 14px; }
+  .roster-person-list { padding: 0 14px 14px; }
+  .roster-person-row { grid-template-columns: 22px 34px minmax(0,1fr) 42px; min-height: 52px; }
+  .roster-person-row button { width: 42px; height: 42px; }
+}

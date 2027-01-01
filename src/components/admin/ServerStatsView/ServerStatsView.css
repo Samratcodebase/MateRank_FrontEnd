@@ -96,3 +96,12 @@
   .server-chart-grid { grid-template-columns:1fr; }
   .server-status-row { align-items:flex-start; flex-wrap:wrap; }
   .server-status-row > span:last-child { width:100%; padding-left:22px; } }
+
+@media (max-width: 420px) {
+  .server-metrics { gap: 8px; }
+  .server-metrics article { min-height: 112px; padding: 12px; }
+  .server-detail-grid { gap: 8px; }
+  .server-status-row { padding: 11px 12px; }
+  .server-refresh-button { min-height: 44px; }
+  .server-chart-grid { gap: 8px; }
+}

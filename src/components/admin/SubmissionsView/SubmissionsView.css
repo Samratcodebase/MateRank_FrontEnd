@@ -161,3 +161,22 @@
   .submission-assignment-grid { grid-column:1 / -1; }
   .submission-rater time { max-width:100%; }
 }
+
+@media (max-width: 420px) {
+  .submissions-hero { padding: 18px 16px; border-radius: 16px; }
+  .submissions-hero h1 { font-size: 38px; }
+  .submissions-hero p { font-size: 13px; }
+  .submissions-total { margin-top: 14px; padding: 12px; }
+  .submission-command-bar { padding: 8px; }
+  .submission-command-primary,
+  .submission-command-secondary { gap: 7px; }
+  .submission-command-bar button { min-height: 44px; }
+  .submission-filter-panel { padding: 12px; }
+  .submission-filter-grid { gap: 8px; }
+  .submission-filter-grid input { min-height: 44px; }
+  .submission-card { padding: 12px; gap: 9px; }
+  .submission-card-actions { gap: 6px; }
+  .submission-card-actions button { min-height: 44px; }
+  .submission-assignment-grid { gap: 6px; }
+  .submission-pagination button { min-height: 44px; }
+}

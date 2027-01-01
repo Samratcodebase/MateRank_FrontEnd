@@ -68,3 +68,33 @@
   .submission-modal-actions { flex-direction: column-reverse; }
   .submission-modal-actions button { width: 100%; }
 }
+
+@media (max-width: 620px) {
+  .admin-main { width: 100%; overflow-x: hidden; }
+  .admin-main > * { min-width: 0; }
+  .admin-card, .metric-grid article, .overview-grid, .dashboard-charts, .dashboard-bottom { min-width: 0; }
+  .admin-page-heading { width: 100%; }
+  .admin-page-heading h1 { overflow-wrap: anywhere; }
+  .metric-grid { gap: 8px; }
+  .metric-grid article { padding: 13px; }
+  .admin-card { padding: 13px; }
+  .toast { bottom: 12px; width: calc(100% - 24px); text-align: center; }
+  .submission-modal-backdrop { padding: 8px; }
+  .submission-modal { width: 100%; max-height: calc(100dvh - 16px); padding: 14px; }
+  .submission-modal textarea { min-height: 230px; }
+  .submission-modal-actions { gap: 7px; }
+}
+
+@media (max-width: 420px) {
+  .admin-main { padding: 8px 8px 24px; }
+  .admin-page-heading { margin-bottom: 14px; }
+  .admin-page-heading h1 { font-size: 29px; line-height: 1.08; }
+  .admin-page-heading span { font-size: 10px; }
+  .admin-card, .metric-grid article { padding: 12px; }
+  .admin-main button,
+  .admin-main input,
+  .admin-main select,
+  .admin-main textarea { min-height: 44px; }
+  .admin-main input[type="checkbox"] { min-height: 0; }
+  .toast { bottom: 8px; width: calc(100% - 16px); }
+}

@@ -52,3 +52,9 @@
   .visitor-table-head,
   .visitor-table article { min-width:760px; }
 }
+
+@media (max-width: 420px) {
+  .visitor-table { margin-left: -8px; margin-right: -8px; padding-left: 8px; padding-right: 8px; }
+  .visitor-pagination { gap: 8px; }
+  .visitor-pagination button { min-height: 44px; }
+}

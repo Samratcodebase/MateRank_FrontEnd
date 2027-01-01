@@ -103,3 +103,17 @@
   .recommended-form { align-items:stretch; flex-direction:column; }
   .recommended-form input,.recommended-form select,.recommended-form button { width:100%; }
 }
+
+@media (max-width: 420px) {
+  .history-summary { gap: 8px; }
+  .history-summary div { padding: 11px; }
+  .history-summary strong { font-size: 17px; }
+  .history-toolbar { gap: 10px; }
+  .history-ranges button,
+  .history-metric-tabs button,
+  .history-tool-tabs button { min-height: 44px; }
+  .history-chart-panel { padding: 7px; }
+  .history-chart-wrap { min-height: 220px; }
+  .recommended-list { max-height: 240px; }
+  .recommended-actions button { min-height: 44px; }
+}

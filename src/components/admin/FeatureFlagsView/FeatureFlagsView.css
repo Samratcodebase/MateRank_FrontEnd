@@ -56,3 +56,12 @@
   .feature-list label { align-items:flex-start; flex-direction:column; gap:10px; }
   .feature-list input { align-self:flex-end; }
 }
+
+@media (max-width: 420px) {
+  .feature-list label { padding: 12px; }
+  .feature-list label span { max-width: 100%; }
+  .feature-list input { width: 52px; height: 30px; }
+  .feature-list input::before { width: 22px; height: 22px; }
+  .feature-list input:checked::before { transform: translateX(22px); }
+  .feature-notice { line-height: 1.5; }
+}

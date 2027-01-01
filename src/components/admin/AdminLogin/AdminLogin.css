@@ -6,3 +6,14 @@
 .admin-login-card label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
 .admin-login-card input { border: 1px solid var(--line); border-radius: 9px; background: #0e1729; color: var(--text); padding: 10px 12px; }
 .admin-login-card a { color: var(--muted); text-align: center; }
+
+@media (max-width: 620px) {
+  .admin-login-page { padding: 14px; }
+  .admin-login-card { padding: 20px; }
+}
+
+@media (max-width: 420px) {
+  .admin-login-page { padding: 10px; }
+  .admin-login-card { padding: 18px; border-radius: 16px; }
+  .admin-login-card input { min-height: 48px; }
+}

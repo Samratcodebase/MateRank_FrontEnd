@@ -269,3 +269,21 @@
   .people-workspace-pagination > div { width:100%; }
   .people-workspace-pagination button { flex:1; }
 }
+
+@media (max-width: 420px) {
+  .people-workspace-header { padding: 18px 16px; border-radius: 16px; }
+  .people-title-block h1 { font-size: 38px; }
+  .people-title-block p { font-size: 13px; }
+  .people-header-metrics { gap: 8px; }
+  .people-header-metrics > div { padding: 11px; }
+  .people-control-strip { padding: 12px; gap: 8px; }
+  .people-control-strip input,
+  .people-control-strip select,
+  .people-control-strip button { min-height: 44px; }
+  .people-rail-list button { min-width: 214px; }
+  .people-insight-panel { padding: 14px; }
+  .people-insight-stats { gap: 8px; }
+  .people-insight-stats > div { padding: 12px; }
+  .people-tier-breakdown { gap: 7px; }
+  .people-workspace-pagination button { min-height: 44px; }
+}
