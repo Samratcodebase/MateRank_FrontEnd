@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './TopThreeView.css'
 
 export function TopThreeView({ data }) {
   const [selectedPersonName, setSelectedPersonName] = useState('')
   const [groupFilter, setGroupFilter] = useState('all')
   const [nameSearch, setNameSearch] = useState('')
+  const detailRef = useRef(null)
   const raters = data?.raters || []
   const topThree = data?.topThree || []
   const rosterPeople = data?.people || []
@@ -18,6 +19,12 @@ export function TopThreeView({ data }) {
     rater.name.trim().toLocaleLowerCase() === selectedPerson?.name?.trim().toLocaleLowerCase()
   )
   const initials = (name) => name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
+  const selectPerson = (name) => {
+    setSelectedPersonName(name)
+    if (window.matchMedia('(max-width:700px)').matches) {
+      window.setTimeout(() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+    }
+  }
 
   return (
     <section className="top-three-admin">
@@ -51,13 +58,14 @@ export function TopThreeView({ data }) {
             <input type="search" value={nameSearch} placeholder="Type a name..."
               onChange={(event) => setNameSearch(event.target.value)} />
           </label>
+          <div className="top-three-rater-rail">
           {filteredPeople.map((person, index) => {
             const rater = raters.find((item) =>
               item.name.trim().toLocaleLowerCase() === person.name.trim().toLocaleLowerCase()
             )
             return (
             <button type="button" key={person.id || person.name} className={selectedPerson?.name === person.name ? 'active' : ''}
-              onClick={() => setSelectedPersonName(person.name)}>
+              onClick={() => selectPerson(person.name)}>
               <span className="top-three-rater-rank">{String(index + 1).padStart(2, '0')}</span>
               <span className="top-three-rater-avatar">{initials(person.name)}</span>
               <span className="top-three-rater-name"><strong>{person.name}</strong><small>{rater ? `${rater.submissions} submission${rater.submissions === 1 ? '' : 's'}` : 'Not submitted yet'}</small></span>
@@ -66,8 +74,9 @@ export function TopThreeView({ data }) {
             )
           })}
           {!filteredPeople.length && <small>No matching roster names found.</small>}
+          </div>
         </aside>
-        <article className="top-three-rater-detail"
+        <article ref={detailRef} className="top-three-rater-detail"
           key={`${selectedPerson?.name || 'empty'}-${selectedRater?.submittedAt || 'none'}`}>
           {selectedPerson && selectedRater ? (
             <>
