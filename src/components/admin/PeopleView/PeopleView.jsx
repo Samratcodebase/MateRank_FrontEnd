@@ -4,8 +4,8 @@ import { TierMix } from '../../shared/TierMix'
 import './PeopleView.css'
 
 export function PeopleView({
-  peopleAnalytics, peoplePagination, peopleSearch, peopleSort, peopleOrder, loadingPeople,
-  setPeopleSearch, setPeopleSort, setPeopleOrder, loadPeople,
+  peopleAnalytics, peoplePagination, peopleSearch, peopleSort, peopleOrder, peopleGender, loadingPeople,
+  setPeopleSearch, setPeopleSort, setPeopleOrder, setPeopleGender, loadPeople,
 }) {
   const [selectedName, setSelectedName] = useState('')
   const initials = (name) => name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
@@ -48,6 +48,9 @@ export function PeopleView({
         </select></label>
         <label><span>Direction</span><select value={peopleOrder} onChange={(event) => setPeopleOrder(event.target.value)}>
           <option value="desc">High → low</option><option value="asc">Low → high</option>
+        </select></label>
+        <label><span>Gender</span><select value={peopleGender} onChange={(event) => setPeopleGender(event.target.value)}>
+          <option value="all">All profiles</option><option value="boys">Boys</option><option value="girls">Girls</option>
         </select></label>
         <button type="submit" disabled={loadingPeople}>{loadingPeople ? 'Updating…' : 'Run analysis'}</button>
       </form>

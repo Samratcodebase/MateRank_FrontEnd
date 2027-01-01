@@ -21,6 +21,7 @@ export function useAdminApp() {
   const [peopleSearch, setPeopleSearch] = useState('')
   const [peopleSort, setPeopleSort] = useState('ratings')
   const [peopleOrder, setPeopleOrder] = useState('desc')
+  const [peopleGender, setPeopleGender] = useState('all')
   const [analyticsFrom, setAnalyticsFrom] = useState('')
   const [analyticsTo, setAnalyticsTo] = useState('')
   const [filterName, setFilterName] = useState('')
@@ -165,6 +166,7 @@ export function useAdminApp() {
         search: peopleSearch.trim(),
         sortBy: peopleSort,
         order: peopleOrder,
+        gender: peopleGender,
         page,
         pageSize: peoplePagination.pageSize,
       })
@@ -359,6 +361,8 @@ export function useAdminApp() {
     setPeopleSort,
     peopleOrder,
     setPeopleOrder,
+    peopleGender,
+    setPeopleGender,
     analyticsFrom,
     setAnalyticsFrom,
     analyticsTo,

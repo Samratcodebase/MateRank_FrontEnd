@@ -38,6 +38,8 @@ export function AdminApp() {
     setPeopleSort,
     peopleOrder,
     setPeopleOrder,
+    peopleGender,
+    setPeopleGender,
     analyticsFrom,
     setAnalyticsFrom,
     analyticsTo,
@@ -95,7 +97,7 @@ export function AdminApp() {
       <AdminSidebar tab={tab} setTab={setTab} serverStats={serverStats} refreshServerStats={_refreshServerStats} logout={logout} />
       <div className="admin-main">
         {tab === 'overview' && <OverviewView overview={overview} publicFeature={publicFeature} analyticsFrom={analyticsFrom} analyticsTo={analyticsTo} loadingDashboard={loadingDashboard} boys={boys} girls={girls} submissions={submissions} features={features} setAnalyticsFrom={setAnalyticsFrom} setAnalyticsTo={setAnalyticsTo} refreshOverview={refreshOverview} loadPeople={loadPeople} toggleFeature={toggleFeature} setTab={setTab} />}
-        {tab === 'people' && <PeopleView peopleAnalytics={peopleAnalytics} peoplePagination={peoplePagination} peopleSearch={peopleSearch} peopleSort={peopleSort} peopleOrder={peopleOrder} loadingPeople={loadingPeople} setPeopleSearch={setPeopleSearch} setPeopleSort={setPeopleSort} setPeopleOrder={setPeopleOrder} loadPeople={loadPeople} />}
+        {tab === 'people' && <PeopleView peopleAnalytics={peopleAnalytics} peoplePagination={peoplePagination} peopleSearch={peopleSearch} peopleSort={peopleSort} peopleOrder={peopleOrder} peopleGender={peopleGender} loadingPeople={loadingPeople} setPeopleSearch={setPeopleSearch} setPeopleSort={setPeopleSort} setPeopleOrder={setPeopleOrder} setPeopleGender={setPeopleGender} loadPeople={loadPeople} />}
         {tab === 'server stats' && <ServerStatsView serverStats={serverStats} loadingServerStats={loadingServerStats} refreshServerStats={_refreshServerStats} />}
         {tab === 'submissions' && <SubmissionsView submissions={submissions} submissionPagination={submissionPagination} selectedSubmissionIds={selectedSubmissionIds} filterName={filterName} from={from} to={to} loadingSubmissions={loadingSubmissions} setFilterName={setFilterName} setFrom={setFrom} setTo={setTo} setSelectedSubmissionIds={setSelectedSubmissionIds} refreshSubmissions={refreshSubmissions} showDuplicates={showDuplicates} compareRater={compareRater} bulkDeleteSubmissions={bulkDeleteSubmissions} exportSelectedSubmissions={exportSelectedSubmissions} exportSubmissions={exportSubmissions} openSubmissionDetail={openSubmissionDetail} deleteSubmission={deleteSubmission} />}
         {tab === 'visitors' && <VisitorsView visitors={visitors} pagination={visitorPagination} loading={loadingVisitors} loadVisitors={loadVisitors} />}
