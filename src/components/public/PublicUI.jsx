@@ -349,9 +349,9 @@ export function PublicUI() {
       return
     }
     let active = true
-    api.listRankings()
-      .then(() => {
-        if (active) setAccess('available')
+    api.getPublicConfig()
+      .then((config) => {
+        if (active) setAccess(config?.features?.['materank.public'] ? 'available' : 'disabled')
       })
       .catch((error) => {
         if (!active) return

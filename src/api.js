@@ -54,8 +54,6 @@ export const api = {
       body: JSON.stringify(location),
     }),
   getRoster: (group) => request(`/rosters/${encodeURIComponent(group)}`),
-  listRankings: () => request('/rankings'),
-  getRanking: (id) => request(`/rankings/${encodeURIComponent(id)}`),
   submitRanking: (submission) =>
     request('/submissions', {
       method: 'POST',
@@ -177,22 +175,5 @@ export const api = {
       method: 'PATCH',
       token,
       body: JSON.stringify({ enabled }),
-    }),
-  createRanking: (token, ranking) =>
-    request('/rankings', {
-      method: 'POST',
-      token,
-      body: JSON.stringify(ranking),
-    }),
-  updateRanking: (token, id, ranking) =>
-    request(`/rankings/${encodeURIComponent(id)}`, {
-      method: 'PUT',
-      token,
-      body: JSON.stringify(ranking),
-    }),
-  deleteRanking: (token, id) =>
-    request(`/rankings/${encodeURIComponent(id)}`, {
-      method: 'DELETE',
-      token,
     }),
 }

@@ -36,6 +36,8 @@
 .top-three-rater-detail-avatar { width:52px; height:52px; display:grid; flex:0 0 auto; place-items:center; border:1px solid #9aa8ff88; border-radius:16px; background:linear-gradient(135deg,#9aa8ff,#70d6c3); color:#10162a; font-size:14px; font-weight:950; box-shadow:0 0 24px #7788df38; animation:top-three-avatar-pulse 2.4s 1s ease-in-out infinite; }
 .top-three-rater-heading > div:last-child > span { color:#9aa8ff; text-transform:uppercase; letter-spacing:.13em; font-size:9px; font-weight:850; }
 .top-three-rater-detail h2 { margin:4px 0; font-size:28px; }
+.top-three-rater-heading > div:last-child { min-width:0; }
+.top-three-rater-detail h2,.top-three-rater-place strong { overflow-wrap:anywhere; }
 .top-three-rater-heading > div:last-child small { color:#7483a5; }
 .top-three-rater-podium { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; align-items:end; perspective:900px; }
 .top-three-rater-place { position:relative; overflow:hidden; display:grid; gap:5px; min-height:120px; padding:14px; border:1px solid #536393; border-radius:12px; background:linear-gradient(145deg,#111c31,#0b1221); animation:top-three-place-reveal .55s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--top-three-place-delay,0ms); transform-origin:bottom; transform-style:preserve-3d; box-shadow:0 12px 26px #05091455; }
@@ -80,4 +82,57 @@
   .top-three-admin-metrics,.top-three-admin-winners > div { grid-template-columns:1fr; }
   .top-three-rater-workspace { grid-template-columns:1fr; }
   .top-three-rater-podium { grid-template-columns:1fr; }
+  .top-three-rater-list { position:static; max-height:390px; }
+  .top-three-rater-detail { min-height:250px; }
+  .top-three-rater-place.place-1 { min-height:125px; }
+  .top-three-rater-place { min-height:105px; }
+}
+@media (max-width:520px) {
+  .top-three-admin > header { padding:18px 0 14px; }
+  .top-three-admin > header h1 { font-size:34px; }
+  .top-three-admin > header p { font-size:13px; line-height:1.45; }
+  .top-three-admin-metrics { gap:8px; margin:10px 0; }
+  .top-three-admin-metrics > div { padding:12px; }
+  .top-three-rater-workspace { gap:10px; margin-top:10px; }
+  .top-three-rater-list { max-height:360px; padding:13px; border-radius:12px; }
+  .top-three-rater-list h2 { font-size:18px; }
+  .top-three-rater-list p { font-size:11px; }
+  .top-three-group-filter button { min-height:38px; }
+  .top-three-name-search input { min-height:42px; font-size:12px; }
+  .top-three-rater-list button { grid-template-columns:22px 31px minmax(0,1fr) 16px; gap:7px; min-height:52px; padding:8px 7px; }
+  .top-three-rater-avatar { width:31px; height:31px; }
+  .top-three-rater-name strong { font-size:12px; }
+  .top-three-rater-name small { font-size:9px; }
+  .top-three-rater-detail { gap:14px; min-height:230px; padding:14px; border-radius:12px; }
+  .top-three-rater-heading { gap:10px; align-items:flex-start; }
+  .top-three-rater-detail-avatar { width:44px; height:44px; border-radius:13px; font-size:12px; }
+  .top-three-rater-detail h2 { font-size:23px; line-height:1.12; }
+  .top-three-rater-heading > div:last-child small { display:block; line-height:1.35; overflow-wrap:anywhere; }
+  .top-three-rater-podium { gap:8px; }
+  .top-three-rater-place { min-height:96px; padding:12px; border-radius:10px; }
+  .top-three-rater-place.place-1 { min-height:112px; }
+  .top-three-rater-place > span { font-size:22px; }
+  .top-three-rater-place strong { font-size:16px; line-height:1.25; }
+  .top-three-rater-place small { font-size:9px; }
+  .top-three-rater-empty { min-height:190px; padding:14px; }
+  .top-three-admin-winners,.top-three-admin-people { margin-top:10px; padding:14px; border-radius:12px; }
+  .top-three-admin-winners h2,.top-three-admin-people h2 { font-size:18px; }
+  .top-three-admin-winners > div { gap:8px; }
+  .top-three-admin-winners > div > div { padding:13px; }
+  .top-three-admin-winners small { line-height:1.45; overflow-wrap:anywhere; }
+}
+@media (max-width:360px) {
+  .top-three-rater-list button { grid-template-columns:20px 29px minmax(0,1fr) 14px; gap:5px; }
+  .top-three-rater-rank { font-size:8px; }
+  .top-three-rater-avatar { width:29px; height:29px; }
+  .top-three-rater-detail-avatar { width:40px; height:40px; }
+  .top-three-rater-detail h2 { font-size:21px; }
+  .top-three-rater-place { padding:10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .top-three-admin,.top-three-rater-detail,.top-three-rater-heading,
+  .top-three-rater-detail-avatar,.top-three-rater-place,
+  .top-three-admin-winners > div > div { animation:none !important; }
+  .top-three-rater-detail::before,.top-three-rater-detail::after,
+  .top-three-rater-place::before { animation:none !important; }
 }
