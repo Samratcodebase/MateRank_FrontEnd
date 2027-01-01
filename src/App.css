@@ -78,12 +78,6 @@ button.ghost { background: transparent; }
 .admin-sidebar nav button.active { background: #202d49; border-color: #354565; }
 .logout-button { margin-top: auto; background: transparent; color: #ffb3b3; }
 .admin-main { min-width: 0; padding: 28px; }
-.location-consent-backdrop { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px; background:#050914cc; backdrop-filter:blur(5px); }
-.location-consent-card { width:min(460px,100%); padding:22px; border:1px solid #4a5b84; border-radius:16px; background:#11192b; box-shadow:0 24px 80px #0009; }
-.location-consent-card h2 { margin:0 0 8px; }
-.location-consent-card p { color:#9ba9c7; margin:0 0 18px; }
-.location-consent-card > div { display:flex; justify-content:flex-end; gap:8px; }
-.location-consent-card button:first-child { background:#8b9cff; color:#10162a; border-color:transparent; }
 .visitor-table {
   display:grid;
   gap:7px;

@@ -90,9 +90,9 @@ export function PublicUI() {
   const [draftStatus, setDraftStatus] = useState('')
   const [loadingRoster, setLoadingRoster] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [locationPrompt, setLocationPrompt] = useState(false)
   const visitorIdRef = useRef('')
   const visitorRecordPromiseRef = useRef(Promise.resolve(null))
+  const locationRequestStartedRef = useRef(false)
   const submittedRef = useRef(false)
   const submittingRef = useRef(false)
   const draftCredentialRef = useRef(null)
@@ -100,30 +100,9 @@ export function PublicUI() {
   const touchRef = useRef({ card: null, id: null, pointerId: null, startX: 0, startY: 0, moved: false })
   const configRef = useRef(null)
 
-  useEffect(() => {
-    const savedId = window.sessionStorage.getItem(VISITOR_ID_KEY)
-    if (savedId) {
-      visitorIdRef.current = savedId
-      if (!window.sessionStorage.getItem(VISITOR_PROMPT_KEY)) setLocationPrompt(true)
-      return
-    }
-    setLocationPrompt(true)
-    visitorRecordPromiseRef.current = api.recordVisitor({ locationPermission: 'not_requested' })
-      .then((result) => {
-        window.sessionStorage.setItem(VISITOR_ID_KEY, result.id)
-        visitorIdRef.current = result.id
-        return result.id
-      })
-      .catch((error) => {
-        setToast(getErrorMessage(error))
-        return null
-      })
-  }, [])
-
   const finishVisitorLog = async (locationPermission, location = null) => {
     const id = visitorIdRef.current || await visitorRecordPromiseRef.current
     if (!id) {
-      setLocationPrompt(false)
       return
     }
     try {
@@ -131,15 +110,13 @@ export function PublicUI() {
         locationPermission,
         ...(location || {}),
       })
-      setLocationPrompt(false)
       window.sessionStorage.setItem(VISITOR_PROMPT_KEY, '1')
     } catch (error) {
       setToast(getErrorMessage(error))
-      setLocationPrompt(false)
     }
   }
 
-  const allowLocation = () => {
+  const requestLocation = () => {
     if (!navigator.geolocation) {
       void finishVisitorLog('denied')
       return
@@ -158,10 +135,28 @@ export function PublicUI() {
     )
   }
 
-  const notNow = () => {
-    window.sessionStorage.setItem(VISITOR_PROMPT_KEY, '1')
-    setLocationPrompt(false)
-  }
+  useEffect(() => {
+    const savedId = window.sessionStorage.getItem(VISITOR_ID_KEY)
+    if (savedId) {
+      visitorIdRef.current = savedId
+    } else {
+      visitorRecordPromiseRef.current = api.recordVisitor({ locationPermission: 'not_requested' })
+        .then((result) => {
+          window.sessionStorage.setItem(VISITOR_ID_KEY, result.id)
+          visitorIdRef.current = result.id
+          return result.id
+        })
+        .catch((error) => {
+          setToast(getErrorMessage(error))
+          return null
+        })
+    }
+
+    if (!window.sessionStorage.getItem(VISITOR_PROMPT_KEY) && !locationRequestStartedRef.current) {
+      locationRequestStartedRef.current = true
+      requestLocation()
+    }
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -501,15 +496,6 @@ export function PublicUI() {
             }}>Try again</button>
           )}
         </section>
-        {locationPrompt && (
-          <div className="location-consent-backdrop">
-            <section className="location-consent-card" role="dialog" aria-modal="true" aria-labelledby="location-consent-title">
-              <h2 id="location-consent-title">Share your location?</h2>
-              <p>MateRank can log your browser and IP address. If you allow location, your approximate coordinates will also be saved for the admin dashboard.</p>
-              <div><button type="button" onClick={allowLocation}>Allow location</button><button type="button" onClick={notNow}>Not now</button></div>
-            </section>
-          </div>
-        )}
         {toastElement}
       </main>
     )
@@ -527,15 +513,6 @@ export function PublicUI() {
             </button>
           )}
         </section>
-        {locationPrompt && (
-          <div className="location-consent-backdrop">
-            <section className="location-consent-card" role="dialog" aria-modal="true" aria-labelledby="location-consent-title">
-              <h2 id="location-consent-title">Share your location?</h2>
-              <p>MateRank can log your browser and IP address. If you allow location, your approximate coordinates will also be saved for the admin dashboard.</p>
-              <div><button type="button" onClick={allowLocation}>Allow location</button><button type="button" onClick={notNow}>Not now</button></div>
-            </section>
-          </div>
-        )}
         {toastElement}
       </main>
     )
@@ -636,15 +613,6 @@ export function PublicUI() {
         )}
       </div>
       {toastElement}
-      {locationPrompt && (
-        <div className="location-consent-backdrop">
-          <section className="location-consent-card" role="dialog" aria-modal="true" aria-labelledby="location-consent-title">
-            <h2 id="location-consent-title">Share your location?</h2>
-            <p>MateRank can log your browser and IP address. If you allow location, your approximate coordinates will also be saved for the admin dashboard.</p>
-            <div><button type="button" onClick={allowLocation}>Allow location</button><button type="button" onClick={notNow}>Not now</button></div>
-          </section>
-        </div>
-      )}
     </main>
   )
 }
