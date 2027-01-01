@@ -74,6 +74,10 @@ function hasDraftContent(draft) {
     Boolean(draft.studentName)
 }
 
+function isUnavailableError(error) {
+  return error.code === 'APP_UNAVAILABLE' || error.code === 'FEATURE_DISABLED'
+}
+
 export function PublicUI() {
   const [publicAccess, setPublicAccess] = useState('checking')
   const [accessAttempt, setAccessAttempt] = useState(0)
@@ -99,6 +103,16 @@ export function PublicUI() {
   const draftSaveQueueRef = useRef(Promise.resolve())
   const touchRef = useRef({ card: null, id: null, pointerId: null, startX: 0, startY: 0, moved: false })
   const configRef = useRef(null)
+  const publicAccessRef = useRef('checking')
+
+  const setAccess = useCallback((access) => {
+    publicAccessRef.current = access
+    setPublicAccess(access)
+  }, [])
+
+  const showToast = useCallback((message) => {
+    if (publicAccessRef.current === 'available') setToast(message)
+  }, [])
 
   const finishVisitorLog = async (locationPermission, location = null) => {
     const id = visitorIdRef.current || await visitorRecordPromiseRef.current
@@ -112,7 +126,7 @@ export function PublicUI() {
       })
       window.sessionStorage.setItem(VISITOR_PROMPT_KEY, '1')
     } catch (error) {
-      setToast(getErrorMessage(error))
+      if (!isUnavailableError(error)) showToast(getErrorMessage(error))
     }
   }
 
@@ -147,7 +161,7 @@ export function PublicUI() {
           return result.id
         })
         .catch((error) => {
-          setToast(getErrorMessage(error))
+          if (!isUnavailableError(error)) showToast(getErrorMessage(error))
           return null
         })
     }
@@ -190,7 +204,7 @@ export function PublicUI() {
           setSubmitFeature('error')
           const message = getErrorMessage(error)
           setDraftStatus(`Could not check backend save settings: ${message}`)
-          setToast(message)
+          if (!isUnavailableError(error)) showToast(message)
         }
       }
     }
@@ -267,7 +281,7 @@ export function PublicUI() {
           }
         }
         setDraftStatus(`Could not restore ranking from backend: ${getErrorMessage(error)}`)
-        setToast(getErrorMessage(error))
+        if (!isUnavailableError(error)) showToast(getErrorMessage(error))
       }
     }
     restoreDraft()
@@ -316,7 +330,7 @@ export function PublicUI() {
           if (error.code === 'FEATURE_DISABLED') setDraftFeature('disabled')
           const message = getErrorMessage(error)
           setDraftStatus(`Could not save ranking to backend: ${message}`)
-          setToast(message)
+          if (!isUnavailableError(error)) showToast(message)
         })
     }, 400)
     return () => window.clearTimeout(timeout)
@@ -326,12 +340,11 @@ export function PublicUI() {
     let active = true
     api.listRankings()
       .then(() => {
-        if (active) setPublicAccess('available')
+        if (active) setAccess('available')
       })
       .catch((error) => {
         if (!active) return
-        setPublicAccess(error.code === 'APP_UNAVAILABLE' || error.code === 'FEATURE_DISABLED' ? 'disabled' : 'error')
-        setToast(getErrorMessage(error))
+        setAccess(error.code === 'APP_UNAVAILABLE' || error.code === 'FEATURE_DISABLED' ? 'disabled' : 'error')
       })
     return () => { active = false }
   }, [accessAttempt])
@@ -380,11 +393,11 @@ export function PublicUI() {
 
   const loadRoster = async (group) => {
     if (presetFeature === 'disabled') {
-      setToast('Feature unavailable. Ask an admin to turn on Load Roster Presets.')
+      showToast('Feature unavailable. Ask an admin to turn on Load Roster Presets.')
       return
     }
     if (presetFeature === 'error') {
-      setToast('Could not check Load Roster Presets. Retry sync.')
+      showToast('Could not check Load Roster Presets. Retry sync.')
       return
     }
     if (presetFeature !== 'enabled') return
@@ -399,11 +412,11 @@ export function PublicUI() {
         image: '',
         tier: null,
       })))
-      setToast(rosterPeople.length
+      showToast(rosterPeople.length
         ? `${group === 'both' ? 'Both groups' : group[0].toUpperCase() + group.slice(1)} loaded`
         : `No ${group === 'both' ? 'roster names' : `${group} names`} configured. Add names in Admin.`)
     } catch (error) {
-      setToast(getErrorMessage(error))
+      showToast(getErrorMessage(error))
     } finally {
       setLoadingRoster('')
     }
@@ -414,7 +427,7 @@ export function PublicUI() {
     if (submittedRef.current || submittingRef.current) return
     const name = (nameOverride || studentName).trim()
     if (!name) {
-      if (!automatic) setToast('Enter your name')
+      if (!automatic) showToast('Enter your name')
       return
     }
     const assignments = people.filter((person) => person.tier).map((person) => ({
@@ -422,11 +435,11 @@ export function PublicUI() {
       tier: person.tier,
     }))
     if (!people.length) {
-      if (!automatic) setToast('Load a roster first')
+      if (!automatic) showToast('Load a roster first')
       return
     }
     if (assignments.length !== people.length) {
-      if (!automatic) setToast(`Rank ${people.length - assignments.length} remaining people`)
+      if (!automatic) showToast(`Rank ${people.length - assignments.length} remaining people`)
       return
     }
     submittingRef.current = true
@@ -434,9 +447,9 @@ export function PublicUI() {
     try {
       await api.submitRanking({ rankedBy: { name }, assignments })
       submittedRef.current = true
-      setToast('Ranking submitted')
+      showToast('Ranking submitted')
     } catch (error) {
-      setToast(getErrorMessage(error))
+      showToast(getErrorMessage(error))
     } finally {
       submittingRef.current = false
       setSubmitting(false)
@@ -491,7 +504,7 @@ export function PublicUI() {
           </p>
           {publicAccess === 'checking' ? <div className="access-spinner" aria-label="Loading" /> : (
             <button type="button" className="primary" onClick={() => {
-              setPublicAccess('checking')
+              setAccess('checking')
               setAccessAttempt((attempt) => attempt + 1)
             }}>Try again</button>
           )}
@@ -530,7 +543,7 @@ export function PublicUI() {
           <button type="button" onClick={() => window.print()}>Export PNG</button>
           <button className="primary" type="button" onClick={async () => {
             await navigator.clipboard?.writeText(JSON.stringify({ title, people }, null, 2)).catch(() => {})
-            setToast('Ranking copied')
+            showToast('Ranking copied')
           }}>Share / Copy</button>
         </div>
       </header>
