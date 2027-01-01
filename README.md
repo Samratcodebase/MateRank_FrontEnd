@@ -9,9 +9,11 @@ Currently, two official plugins are available:
 
 ## API configuration
 
-The frontend sends API requests to `https://api.samrat.info` by default, with
-all API paths prefixed by `/api`. To use a local backend during development,
-set `VITE_API_BASE_URL` in a `.env.local` file, for example:
+The frontend sends API requests to `http://localhost:5000` when the browser
+hostname is local (`localhost`, `127.0.0.1`, or `::1`). Deployed browsers use
+`https://api.samrat.info` by default, with all API paths prefixed by `/api`.
+To use a different backend origin on a deployed browser, set
+`VITE_API_BASE_URL` in a `.env.local` file, for example:
 
 ```env
 VITE_API_BASE_URL=http://localhost:5000
@@ -19,7 +21,8 @@ VITE_API_BASE_URL=http://localhost:5000
 
 In Vercel, set `VITE_API_BASE_URL` to `https://api.samrat.info` for the
 Production environment. The value is the backend origin and should not include
-a trailing slash or `/api`.
+a trailing slash or `/api`. Local browser hosts always use
+`http://localhost:5000`.
 
 ## Deployment path
 
