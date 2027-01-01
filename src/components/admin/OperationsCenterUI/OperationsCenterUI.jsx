@@ -62,16 +62,6 @@ export function OperationsCenterUI({ token, setToast }) {
   const [autoRefresh, setAutoRefresh] = useState(false)
   const [refreshSeconds, setRefreshSeconds] = useState(30)
   const [loadingHistory, setLoadingHistory] = useState(false)
-  const [activeTool, setActiveTool] = useState('audit')
-  const [audit, setAudit] = useState({ items: [] })
-  const [rules, setRules] = useState([])
-  const [alertHistory, setAlertHistory] = useState([])
-  const [ruleName, setRuleName] = useState('')
-  const [ruleType, setRuleType] = useState('cpu')
-  const [ruleThreshold, setRuleThreshold] = useState('80')
-  const [search, setSearch] = useState('')
-  const [searchResult, setSearchResult] = useState(null)
-  const [preferences, setPreferences] = useState({ layout: [], density: 'comfortable', hiddenCards: [], preferences: {} })
   const historyController = useRef(null)
 
   const loadHistory = useCallback(async (selected) => {
@@ -92,35 +82,12 @@ export function OperationsCenterUI({ token, setToast }) {
     }
   }, [token, setToast])
 
-  const loadAudit = useCallback(async () => {
-    try { setAudit(await api.getAdminAudit(token, { page: 1, pageSize: 25 })) }
-    catch (error) { setToast(getErrorMessage(error)) }
-  }, [token, setToast])
-
-  const loadAlerts = useCallback(async () => {
-    try {
-      const [ruleResult, historyResult] = await Promise.all([
-        api.getAdminAlertRules(token), api.getAdminAlertHistory(token, 100),
-      ])
-      setRules(ruleResult || [])
-      setAlertHistory(historyResult || [])
-    } catch (error) { setToast(getErrorMessage(error)) }
-  }, [token, setToast])
-
-  const loadPreferences = useCallback(async () => {
-    try { setPreferences(await api.getAdminDashboardPreferences(token)) }
-    catch (error) { setToast(getErrorMessage(error)) }
-  }, [token, setToast])
-
   useEffect(() => {
     const timer = window.setTimeout(() => {
       loadHistory(ranges[2])
-      loadAudit()
-      loadAlerts()
-      loadPreferences()
     }, 0)
     return () => window.clearTimeout(timer)
-  }, [loadHistory, loadAudit, loadAlerts, loadPreferences])
+  }, [loadHistory])
 
   useEffect(() => () => historyController.current?.abort(), [])
 
@@ -134,50 +101,6 @@ export function OperationsCenterUI({ token, setToast }) {
   const latestTime = latest?.collectedAt ? new Date(latest.collectedAt).getTime() : 0
   const historyToTime = history.to ? new Date(history.to).getTime() : 0
   const stale = latestTime > 0 && historyToTime > 0 && historyToTime - latestTime > 10 * 60 * 1000
-
-  const createRule = async (event) => {
-    event.preventDefault()
-    try {
-      await api.createAdminAlertRule(token, {
-        name: ruleName.trim(), type: ruleType, threshold: Number(ruleThreshold),
-        enabled: true, channels: ['in_app'],
-      })
-      setRuleName('')
-      await loadAlerts()
-    } catch (error) { setToast(getErrorMessage(error)) }
-  }
-
-  const runSearch = async (event) => {
-    event.preventDefault()
-    try { setSearchResult(await api.adminSearch(token, search.trim())) }
-    catch (error) { setToast(getErrorMessage(error)) }
-  }
-
-  const savePreferences = async () => {
-    try {
-      setPreferences(await api.putAdminDashboardPreferences(token, preferences))
-      setToast('Dashboard preferences saved.')
-    } catch (error) { setToast(getErrorMessage(error)) }
-  }
-
-  const resetPreferences = async () => {
-    try {
-      setPreferences(await api.resetAdminDashboardPreferences(token))
-      setToast('Dashboard preferences reset.')
-    } catch (error) { setToast(getErrorMessage(error)) }
-  }
-
-  const exportAudit = async () => {
-    try {
-      const blob = await api.exportAdminAudit(token)
-      const url = URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = 'materank-audit.csv'
-      link.click()
-      URL.revokeObjectURL(url)
-    } catch (error) { setToast(getErrorMessage(error)) }
-  }
 
   return (
     <section className="operations-center server-history-focus">
@@ -214,54 +137,6 @@ export function OperationsCenterUI({ token, setToast }) {
         <div className="history-chart-panel"><HistoryChart items={history.items || []} metric={metric} /></div>
       </article>
 
-      <div className="history-secondary">
-        <div className="history-tool-tabs">
-          {['audit', 'alerts', 'search', 'preferences'].map((tool) => (
-            <button key={tool} type="button" className={activeTool === tool ? 'active' : ''} onClick={() => setActiveTool(tool)}>{tool}</button>
-          ))}
-        </div>
-        {activeTool === 'audit' && (
-          <article className="admin-card history-tool-panel">
-            <div className="card-title-row"><div><span className="card-kicker">Audit</span><h2>Recent activity</h2></div><button type="button" onClick={exportAudit}>Export CSV</button></div>
-            <div className="recommended-list">{audit.items?.slice(0, 12).map((item) => <div key={item._id}><strong>{item.activity}</strong><span>{item.actorType} · {new Date(item.createdAt).toLocaleString()}</span></div>)}</div>
-          </article>
-        )}
-        {activeTool === 'alerts' && (
-          <article className="admin-card history-tool-panel">
-            <div className="card-title-row"><div><span className="card-kicker">Alerts</span><h2>Rules & history</h2></div></div>
-            <form className="recommended-form" onSubmit={createRule}>
-              <input value={ruleName} onChange={(event) => setRuleName(event.target.value)} placeholder="Rule name" required />
-              <select value={ruleType} onChange={(event) => setRuleType(event.target.value)}>{['cpu', 'memory', 'disk', 'status', 'error_rate', 'response_time', 'failed_logins', 'submission_volume'].map((type) => <option key={type} value={type}>{type}</option>)}</select>
-              <input type="number" value={ruleThreshold} onChange={(event) => setRuleThreshold(event.target.value)} placeholder="Threshold" />
-              <button type="submit">Add rule</button>
-            </form>
-            <div className="recommended-list">{rules.map((rule) => <div key={rule._id}><strong>{rule.name}</strong><span>{rule.type} ≥ {rule.threshold ?? '—'} · {rule.enabled ? 'enabled' : 'disabled'}</span><button type="button" onClick={() => api.testAdminAlert(token, { ruleId: rule._id }).then(loadAlerts).catch((error) => setToast(getErrorMessage(error)))}>Test</button><button type="button" onClick={() => api.updateAdminAlertRule(token, rule._id, { enabled: !rule.enabled }).then(loadAlerts).catch((error) => setToast(getErrorMessage(error)))}>{rule.enabled ? 'Disable' : 'Enable'}</button><button type="button" onClick={() => api.deleteAdminAlertRule(token, rule._id).then(loadAlerts).catch((error) => setToast(getErrorMessage(error)))}>Delete</button></div>)}</div>
-            <div className="recommended-list alert-history">{alertHistory.slice(0, 6).map((item) => <div key={item._id}><strong>{item.ruleName}</strong><span>{item.message}</span></div>)}</div>
-          </article>
-        )}
-        {activeTool === 'search' && (
-          <article className="admin-card history-tool-panel">
-            <div className="card-title-row"><div><span className="card-kicker">Search</span><h2>Global search</h2></div></div>
-            <form className="recommended-form" onSubmit={runSearch}><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search admin data" /><button type="submit">Search</button></form>
-            {searchResult && <div className="recommended-list">
-              {searchResult.classmates?.map((item) => <div key={item.id}><strong>{item.name}</strong><span>Classmate · {item.group}</span></div>)}
-              {searchResult.submissions?.map((item) => <div key={item.id}><strong>{item.rankedByName}</strong><span>Submission</span></div>)}
-              {searchResult.features?.map((item) => <div key={item.key}><strong>{item.key}</strong><span>Feature · {item.enabled ? 'enabled' : 'disabled'}</span></div>)}
-              {searchResult.rosters?.map((item) => <div key={item.id}><strong>{item.name}</strong><span>Roster · {item.group}</span></div>)}
-              {searchResult.audit?.map((item) => <div key={item.id}><strong>{item.activity}</strong><span>Audit</span></div>)}
-              {searchResult.serverHostnames?.map((item) => <div key={item.hostname}><strong>{item.hostname}</strong><span>Server hostname</span></div>)}
-            </div>}
-          </article>
-        )}
-        {activeTool === 'preferences' && (
-          <article className="admin-card history-tool-panel">
-            <div className="card-title-row"><div><span className="card-kicker">Customization</span><h2>Dashboard preferences</h2></div></div>
-            <label className="recommended-preference">Density <select value={preferences.density} onChange={(event) => setPreferences({ ...preferences, density: event.target.value })}><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
-            <label className="recommended-preference">Hidden cards <input value={(preferences.hiddenCards || []).join(',')} onChange={(event) => setPreferences({ ...preferences, hiddenCards: event.target.value.split(',').map((x) => x.trim()).filter(Boolean) })} placeholder="card ids, comma separated" /></label>
-            <div className="recommended-actions"><button type="button" onClick={savePreferences}>Save</button><button type="button" onClick={resetPreferences}>Reset</button></div>
-          </article>
-        )}
-      </div>
     </section>
   )
 }

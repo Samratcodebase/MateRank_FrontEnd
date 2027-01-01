@@ -83,6 +83,10 @@
 .roster-person-avatar { width:38px; height:38px; display:grid; place-items:center; border-radius:11px; background:linear-gradient(135deg,#9aa8ff,#70d6c3); color:#10162a; font-size:10px; font-weight:900; }
 .roster-panel-girls .roster-person-avatar { background:linear-gradient(135deg,#f2a9d4,#9aa8ff); }
 .roster-person-row > strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#dce3f5; font-size:12px; }
+.roster-person-name { cursor:pointer; }
+.roster-person-name:hover { color:#9aa8ff; }
+.roster-person-edit-input { width:100%; min-width:0; height:34px; padding:7px 9px; border:1px solid #7788df; border-radius:8px; background:#111a2d; color:#edf2ff; font-size:12px; font-weight:700; outline:none; box-shadow:0 0 0 3px #7788df22,0 0 18px #7788df20; }
+.roster-person-edit-input:focus { border-color:#9aa8ff; }
 .roster-person-row button { width:34px; height:34px; display:grid; place-items:center; padding:0; border:1px solid transparent; background:transparent; color:#ed9aa2; }
 .roster-person-row button:hover { border-color:#ed9aa244; background:#ed9aa210; }
 .roster-person-row button svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }

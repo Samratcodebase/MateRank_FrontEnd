@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../../api'
 import { TIERS, getErrorMessage, createId } from '../shared/tierUtils'
 import { PersonCard } from '../shared/PersonCard'
+import { TopThreeUI } from './TopThreeUI'
 
 const LEGACY_DRAFT_STORAGE_KEY = 'materank-public-draft-v1'
 const DRAFT_CREDENTIAL_STORAGE_KEY = 'materank-ranking-draft-credential-v1'
 const DRAFT_FEATURE_KEY = 'materank.ranking-draft-saving'
 const PRESETS_FEATURE_KEY = 'presets.load'
 const SUBMIT_FEATURE_KEY = 'ranking.submit'
+const TOP_THREE_FEATURE_KEY = 'topthree.public'
 const DEFAULT_TITLE = 'My People Ranking'
 const VISITOR_ID_KEY = 'materank-visitor-id-v1'
 const VISITOR_PROMPT_KEY = 'materank-visitor-prompt-v1'
@@ -89,6 +91,7 @@ export function PublicUI() {
   const [draftFeature, setDraftFeature] = useState('checking')
   const [presetFeature, setPresetFeature] = useState('checking')
   const [submitFeature, setSubmitFeature] = useState('checking')
+  const [topThreeFeature, setTopThreeFeature] = useState('checking')
   const [draftReady, setDraftReady] = useState(false)
   const [draftRetry, setDraftRetry] = useState(0)
   const [draftStatus, setDraftStatus] = useState('')
@@ -181,7 +184,8 @@ export function PublicUI() {
         const enabled = config?.features?.[DRAFT_FEATURE_KEY]
         const presetsEnabled = config?.features?.[PRESETS_FEATURE_KEY]
         const submitEnabled = config?.features?.[SUBMIT_FEATURE_KEY]
-        if (typeof enabled !== 'boolean' || typeof presetsEnabled !== 'boolean' || typeof submitEnabled !== 'boolean') {
+        const topThreeEnabled = config?.features?.[TOP_THREE_FEATURE_KEY]
+        if (typeof enabled !== 'boolean' || typeof presetsEnabled !== 'boolean' || typeof submitEnabled !== 'boolean' || typeof topThreeEnabled !== 'boolean') {
           throw new Error('Backend configuration is missing feature settings')
         }
         if (!active) return
@@ -192,6 +196,7 @@ export function PublicUI() {
         setDraftFeature(enabled ? 'enabled' : 'disabled')
         setPresetFeature(presetsEnabled ? 'enabled' : 'disabled')
         setSubmitFeature(submitEnabled ? 'enabled' : 'disabled')
+        setTopThreeFeature(topThreeEnabled ? 'enabled' : 'disabled')
         if (!previous || previous.enabled !== enabled) {
           setDraftReady(!enabled)
           setDraftStatus(enabled ? 'Checking for a saved ranking…' : 'Backend ranking saves are turned off')
@@ -202,6 +207,7 @@ export function PublicUI() {
           setDraftFeature('error')
           setPresetFeature('error')
           setSubmitFeature('error')
+          setTopThreeFeature('error')
           const message = getErrorMessage(error)
           setDraftStatus(`Could not check backend save settings: ${message}`)
           if (!isUnavailableError(error)) showToast(message)
@@ -337,6 +343,11 @@ export function PublicUI() {
   }, [draftFeature, draftReady, title, people, personName, studentName])
 
   useEffect(() => {
+    if (topThreeFeature === 'checking') return
+    if (topThreeFeature === 'enabled') {
+      setAccess('available')
+      return
+    }
     let active = true
     api.listRankings()
       .then(() => {
@@ -347,11 +358,13 @@ export function PublicUI() {
         setAccess(error.code === 'APP_UNAVAILABLE' || error.code === 'FEATURE_DISABLED' ? 'disabled' : 'error')
       })
     return () => { active = false }
-  }, [accessAttempt])
+  }, [accessAttempt, topThreeFeature])
 
   useEffect(() => {
-    document.title = publicAccess === 'available' ? 'MateRank' : 'Site unavailable'
-  }, [publicAccess])
+    document.title = publicAccess === 'available'
+      ? topThreeFeature === 'enabled' ? 'Who Is Your Top 3?' : 'MateRank'
+      : 'Site unavailable'
+  }, [publicAccess, topThreeFeature])
 
   useEffect(() => {
     if (!toast) return undefined
@@ -409,6 +422,7 @@ export function PublicUI() {
       setPeople(rosterPeople.map((person) => ({
         id: createId(person),
         name: person.name,
+        group: person.group,
         image: '',
         tier: null,
       })))
@@ -432,6 +446,8 @@ export function PublicUI() {
     }
     const assignments = people.filter((person) => person.tier).map((person) => ({
       personName: person.name,
+      ...(/^[a-f\d]{24}$/i.test(person.id) ? { personId: person.id } : {}),
+      ...(person.group ? { group: person.group } : {}),
       tier: person.tier,
     }))
     if (!people.length) {
@@ -512,6 +528,10 @@ export function PublicUI() {
         {toastElement}
       </main>
     )
+  }
+
+  if (topThreeFeature === 'enabled') {
+    return <TopThreeUI />
   }
 
   if (draftFeature === 'checking' || (draftFeature === 'enabled' && !draftReady)) {

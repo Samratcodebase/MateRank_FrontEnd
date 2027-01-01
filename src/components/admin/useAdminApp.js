@@ -14,6 +14,7 @@ export function useAdminApp() {
   const [rosters, setRosters] = useState([])
   const [rosterDrafts, setRosterDrafts] = useState({ boys: '', girls: '' })
   const [overview, setOverview] = useState(null)
+  const [topThreeData, setTopThreeData] = useState(null)
   const [serverStats, setServerStats] = useState(null)
   const [loadingServerStats, setLoadingServerStats] = useState(false)
   const [peopleAnalytics, setPeopleAnalytics] = useState([])
@@ -53,6 +54,7 @@ export function useAdminApp() {
       api.getAdminSubmissions(token, { page: 1, pageSize: 25 }),
       api.getAdminFeatures(token),
       api.getAdminRosters(token),
+      api.getAdminTopThree(token),
     ]
     Promise.allSettled(jobs).then((results) => {
       if (!active) return
@@ -62,7 +64,7 @@ export function useAdminApp() {
         sessionStorage.removeItem('MateRank-admin-token')
         return
       }
-      const [overviewResult, peopleResult, submissionsResult, featuresResult, rostersResult] = results
+      const [overviewResult, peopleResult, submissionsResult, featuresResult, rostersResult, topThreeResult] = results
       if (overviewResult.status === 'fulfilled') setOverview(overviewResult.value)
       if (peopleResult.status === 'fulfilled') {
         setPeopleAnalytics(peopleResult.value.items || [])
@@ -74,6 +76,7 @@ export function useAdminApp() {
       }
       if (featuresResult.status === 'fulfilled') setFeatures(featuresResult.value || [])
       if (rostersResult.status === 'fulfilled') setRosters(rostersResult.value || [])
+      if (topThreeResult.status === 'fulfilled') setTopThreeData(topThreeResult.value)
       if (failures.length) setToast(failures.map((result) => result.reason.message).join(' · '))
       setLoadingDashboard(false)
     })
@@ -316,6 +319,19 @@ export function useAdminApp() {
     } catch (error) { setToast(getErrorMessage(error)) }
   }
 
+  const editPerson = async (group, person, name) => {
+    const nextName = name.trim()
+    if (!nextName || nextName === person.name) return
+    try {
+      const updated = await api.updateRosterPerson(token, group, person.id, nextName)
+      setRosters((current) => current.map((roster) => roster.group === group
+        ? { ...roster, people: roster.people.map((item) => item.id === person.id ? updated : item) }
+        : roster))
+      setTopThreeData(await api.getAdminTopThree(token))
+      setToast(`${person.name} renamed to ${nextName}`)
+    } catch (error) { setToast(getErrorMessage(error)) }
+  }
+
   const boys = rosters.find((roster) => roster.group === 'boys')?.people || []
   const girls = rosters.find((roster) => roster.group === 'girls')?.people || []
   const publicFeature = features.find((feature) => feature.key === 'materank.public') || {
@@ -323,14 +339,20 @@ export function useAdminApp() {
     enabled: false,
     description: 'Control whether the public MateRank app is available.',
   }
+  const topThreeFeature = features.find((feature) => feature.key === 'topthree.public') || {
+    key: 'topthree.public',
+    enabled: false,
+    description: 'Show Who Is Your Top Three instead of MateRank on samrat.info.',
+  }
   const draftSavingFeature = features.find((feature) => feature.key === 'materank.ranking-draft-saving') || {
     key: 'materank.ranking-draft-saving',
     enabled: false,
     description: 'Allow visitors to save and restore unfinished rankings through the backend.',
   }
   const displayedFeatures = [
-    ...features.filter((feature) => feature.key !== publicFeature.key && feature.key !== draftSavingFeature.key),
     publicFeature,
+    topThreeFeature,
+    ...features.filter((feature) => feature.key !== publicFeature.key && feature.key !== topThreeFeature.key && feature.key !== draftSavingFeature.key),
     draftSavingFeature,
   ]
 
@@ -351,6 +373,7 @@ export function useAdminApp() {
     rosterDrafts,
     setRosterDrafts,
     overview,
+    topThreeData,
     serverStats,
     loadingServerStats,
     peopleAnalytics,
@@ -401,6 +424,7 @@ export function useAdminApp() {
     toggleFeature,
     addPerson,
     removePerson,
+    editPerson,
     boys,
     girls,
     publicFeature,

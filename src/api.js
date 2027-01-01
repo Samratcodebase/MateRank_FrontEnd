@@ -61,6 +61,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(submission),
     }),
+  submitTopThree: (submission) =>
+    request('/top-three', {
+      method: 'POST',
+      body: JSON.stringify(submission),
+    }),
   createRankingDraft: (draft) =>
     request('/ranking-drafts', {
       method: 'POST',
@@ -89,8 +94,6 @@ export const api = {
     request('/admin/server-stats', { token }),
   getAdminServerStatsHistory: (token, filters = {}, options = {}) =>
     request(`/admin/server-stats/history${buildQuery(filters)}`, { ...options, token }),
-  getAdminAudit: (token, filters = {}) =>
-    request(`/admin/audit${buildQuery(filters)}`, { token }),
   getAdminLogs: (token, filters = {}) =>
     request(`/admin/logs${buildQuery(filters)}`, { token }),
   archiveAdminLogs: (token) =>
@@ -102,40 +105,10 @@ export const api = {
     if (!response.ok) throw new Error(`Log export failed (${response.status})`)
     return response.blob()
   },
-  exportAdminAudit: async (token, filters = {}) => {
-    const response = await fetch(`${API_BASE_URL}/api/admin/audit/export.csv${buildQuery(filters)}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-    if (!response.ok) throw new Error(`Audit export failed (${response.status})`)
-    return response.blob()
-  },
-  getAdminAlertRules: (token) => request('/admin/alerts/rules', { token }),
-  createAdminAlertRule: (token, rule) => request('/admin/alerts/rules', {
-    method: 'POST', token, body: JSON.stringify(rule),
-  }),
-  updateAdminAlertRule: (token, id, rule) => request(`/admin/alerts/rules/${encodeURIComponent(id)}`, {
-    method: 'PUT', token, body: JSON.stringify(rule),
-  }),
-  deleteAdminAlertRule: (token, id) => request(`/admin/alerts/rules/${encodeURIComponent(id)}`, {
-    method: 'DELETE', token,
-  }),
-  getAdminAlertHistory: (token, limit = 100) =>
-    request(`/admin/alerts/history?limit=${limit}`, { token }),
-  testAdminAlert: (token, rule) => request('/admin/alerts/test', {
-    method: 'POST', token, body: JSON.stringify(rule),
-  }),
-  adminSearch: (token, q) =>
-    request(`/admin/search${buildQuery({ q })}`, { token }),
-  getAdminDashboardPreferences: (token) =>
-    request('/admin/dashboard/preferences', { token }),
-  putAdminDashboardPreferences: (token, preferences) =>
-    request('/admin/dashboard/preferences', {
-      method: 'PUT', token, body: JSON.stringify(preferences),
-    }),
-  resetAdminDashboardPreferences: (token) =>
-    request('/admin/dashboard/preferences', { method: 'DELETE', token }),
   getAdminPeopleAnalytics: (token, filters = {}) =>
     request(`/admin/dashboard/people${buildQuery(filters)}`, { token }),
+  getAdminTopThree: (token) =>
+    request('/admin/dashboard/top-three', { token }),
   getAdminSubmissions: (token, filters = {}) =>
     request(`/admin/submissions${buildQuery(filters)}`, { token }),
   getAdminSubmission: (token, id) =>
@@ -184,6 +157,10 @@ export const api = {
     }),
   getAdminFeatures: (token) => request('/admin/features', { token }),
   getAdminRosters: (token) => request('/admin/rosters', { token }),
+  updateRosterPerson: (token, group, personId, name) =>
+    request(`/admin/rosters/${encodeURIComponent(group)}/people/${encodeURIComponent(personId)}`, {
+      method: 'PATCH', token, body: JSON.stringify({ name }),
+    }),
   addRosterPerson: (token, group, name) =>
     request(`/admin/rosters/${encodeURIComponent(group)}/people`, {
       method: 'POST',

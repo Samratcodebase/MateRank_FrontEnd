@@ -3,7 +3,7 @@ import './AdminSidebar.css'
 
 export function AdminSidebar({ tab, setTab, serverStats, refreshServerStats, logout }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const tabs = ['overview', 'server stats', 'operations', 'logs', 'people', 'submissions', 'visitors', 'rosters', 'features']
+  const tabs = ['overview', 'top three', 'server stats', 'operations', 'logs', 'people', 'submissions', 'visitors', 'rosters', 'features']
   const labels = {
     people: 'Classmates',
     operations: 'Operations Center',

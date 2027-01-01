@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import './RostersView.css'
 
-export function RostersView({ boys, girls, rosterDrafts, setRosterDrafts, addPerson, removePerson }) {
+export function RostersView({ boys, girls, rosterDrafts, setRosterDrafts, addPerson, removePerson, editPerson }) {
   const [search, setSearch] = useState({ boys: '', girls: '' })
+  const [editingKey, setEditingKey] = useState('')
+  const [editValue, setEditValue] = useState('')
   const initials = (name) => name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
   const totalPeople = boys.length + girls.length
 
@@ -61,11 +63,46 @@ export function RostersView({ boys, girls, rosterDrafts, setRosterDrafts, addPer
               <div className="roster-person-list">
                 {filteredPeople.map((person) => {
                   const sourceIndex = people.indexOf(person)
+                  const editKey = `${group}:${person.id}`
+                  const saveEdit = () => {
+                    setEditingKey('')
+                    editPerson(group, person, editValue)
+                  }
                   return (
                     <div className="roster-person-row" key={person.id}>
                       <span className="roster-row-number">{String(sourceIndex + 1).padStart(2, '0')}</span>
                       <span className="roster-person-avatar">{initials(person.name)}</span>
-                      <strong>{person.name}</strong>
+                      {editingKey === editKey ? (
+                        <input
+                          className="roster-person-edit-input"
+                          value={editValue}
+                          autoFocus
+                          aria-label={`Edit ${person.name}`}
+                          onFocus={(event) => event.currentTarget.select()}
+                          onChange={(event) => setEditValue(event.target.value)}
+                          onBlur={saveEdit}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter') {
+                              event.preventDefault()
+                              event.currentTarget.blur()
+                            }
+                            if (event.key === 'Escape') {
+                              event.preventDefault()
+                              setEditingKey('')
+                              setEditValue(person.name)
+                            }
+                          }}
+                        />
+                      ) : (
+                        <strong
+                          className="roster-person-name"
+                          title="Click to edit name"
+                          onClick={() => {
+                            setEditingKey(editKey)
+                            setEditValue(person.name)
+                          }}
+                        >{person.name}</strong>
+                      )}
                       <button type="button" onClick={() => removePerson(group, person)} aria-label={`Remove ${person.name}`}>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6" /></svg>
                       </button>
